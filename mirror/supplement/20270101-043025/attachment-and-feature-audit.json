@@ -1,0 +1,149 @@
+{
+  "generated_at_utc": "2026-12-31T20:31:51Z",
+  "source": "https://github.com/Immortalqx/socket-forward",
+  "url_scan": {
+    "total_urls": 62,
+    "by_host": {
+      "api.github.com": 57,
+      "avatars.githubusercontent.com": 1,
+      "github.com": 4
+    },
+    "by_classification": {
+      "github-reference": 61,
+      "external-url": 1
+    },
+    "downloadable_candidates": 0,
+    "non_api_urls": [
+      {
+        "url": "https://avatars.githubusercontent.com/u/68494143?v=4",
+        "classification": "external-url",
+        "downloadable": false,
+        "sources": [
+          "contributors.json",
+          "repository.json"
+        ]
+      },
+      {
+        "url": "https://github.com/Immortalqx",
+        "classification": "github-reference",
+        "downloadable": false,
+        "sources": [
+          "contributors.json",
+          "repository.json"
+        ]
+      },
+      {
+        "url": "https://github.com/Immortalqx/socket-forward",
+        "classification": "github-reference",
+        "downloadable": false,
+        "sources": [
+          "repository.json"
+        ]
+      },
+      {
+        "url": "https://github.com/Immortalqx/socket-forward.git",
+        "classification": "github-reference",
+        "downloadable": false,
+        "sources": [
+          "repository.json"
+        ]
+      },
+      {
+        "url": "https://github.com/Immortalqx/socket-forward.wiki.git/",
+        "classification": "github-reference",
+        "downloadable": false,
+        "sources": [
+          "wiki/clone.log",
+          "wiki/error.log"
+        ]
+      }
+    ],
+    "note": "57 api.github.com entries are collection self-references; 4 github.com links are repo/author/wiki URLs. No issue/PR/release/wiki attachment URLs exist (0 issues, 0 PRs, 0 releases, wiki uninitialized)."
+  },
+  "tracked_binary_files": [
+    {
+      "path": "mirror/attachments/20270101-040913/socket-forward-datagram-test-20270101-040913.jpg",
+      "size": 13131,
+      "mime": "image/jpeg",
+      "git_blob_sha": "aeb92837a70014c921572cb1c7741aadbdf9956c"
+    },
+    {
+      "path": "mirror/attachments/20270101-040913/socket-forward-tracked-attachments-20270101-040913.zip",
+      "size": 7906,
+      "mime": "application/zip",
+      "git_blob_sha": "74e6a576cb00f525c3076e8c3828397a1cd6d91e"
+    },
+    {
+      "path": "mirror/attachments/20270101-040913/stage/test/Datagram Test/image.jpg",
+      "size": 13131,
+      "mime": "image/jpeg",
+      "git_blob_sha": "aeb92837a70014c921572cb1c7741aadbdf9956c"
+    },
+    {
+      "path": "test/Datagram Test/image.jpg",
+      "size": 13131,
+      "mime": "image/jpeg",
+      "git_blob_sha": "aeb92837a70014c921572cb1c7741aadbdf9956c"
+    }
+  ],
+  "release_attachments": {
+    "upstream_releases": 0,
+    "upstream_release_assets": 0
+  },
+  "external_media": {
+    "contributor_avatar": {
+      "url": "https://avatars.githubusercontent.com/u/68494143?v=4",
+      "login": "Immortalqx",
+      "saved_as": "contributor-avatar.png",
+      "sha256": "544ed177f026faea1289bd961db41c10d289529985fdbad714b73d6beded8827",
+      "size_bytes": 108730,
+      "note": "Profile avatar of the sole contributor; GitHub-hosted image referenced from repository.json/contributors.json. It is not a release/issue attachment but is archived for completeness of contributor metadata."
+    }
+  },
+  "feature_audit": {
+    "wiki": {
+      "has_wiki": true,
+      "state": "uninitialized",
+      "evidence": "git clone https://github.com/Immortalqx/socket-forward.wiki.git -> Repository not found; see mirror/wiki/"
+    },
+    "github_pages": {
+      "enabled": false,
+      "evidence": "GET /pages -> 404"
+    },
+    "discussions": {
+      "enabled": false
+    },
+    "actions": {
+      "runs": 0,
+      "workflows": 0
+    },
+    "deployments": 0,
+    "milestones": 0,
+    "forks": 0,
+    "labels": 9,
+    "classic_projects_api": {
+      "result": "404",
+      "note": "GET /repos/Immortalqx/socket-forward/projects returns Not Found in this environment; classic project boards cannot be enumerated via REST."
+    },
+    "projects_v2_graphql": {
+      "blocked": true,
+      "missing_scope": "read:project",
+      "granted_scopes": [
+        "delete_repo",
+        "gist",
+        "read:org",
+        "repo",
+        "workflow"
+      ],
+      "note": "ProjectV2 boards cannot be enumerated without an additional OAuth scope. No issue/PR/card data exists elsewhere (0 issues/PRs), but a dedicated ProjectV2 board is not fully ruled out. Manual token scope grant would be needed for a definitive check."
+    },
+    "packages": {
+      "result": "404",
+      "note": "No container packages endpoint data."
+    },
+    "license": {
+      "spdx_id": null,
+      "note": "No LICENSE file in upstream tree; license not fabricated."
+    }
+  }
+}
