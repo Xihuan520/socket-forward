@@ -1,0 +1,4 @@
+2281d77d20c32d06c6b966899d31f53dbdc0bfa84189f20e2cfc43399c4d32e9  socket-forward-attachment-addendum-20270101-040913.md
+cb3ac2b6a1e99a8d4e48bd73563e1d797466053e88ddb2d1db71ce9d4996eae9  socket-forward-attachment-manifest-20270101-040913.json
+c92e7a91f69754817e3d3cea30a2a2dd87e67b78854a6e696b22c21c1b2abd8c  socket-forward-datagram-test-20270101-040913.jpg
+0960d3c0af9c435972422e0b28b1abccfaec08f8752765b45138ff40b31b6063  socket-forward-tracked-attachments-20270101-040913.zip
