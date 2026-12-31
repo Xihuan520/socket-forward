@@ -1,0 +1,516 @@
+{
+  "generated_at": "2026-12-31T20:09:51.067876+00:00",
+  "total_urls": 62,
+  "candidate_attachments": 0,
+  "links": [
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/assignees",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/branches",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/collaborators",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/comments",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/commits",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/commits/dbaff8b7ba951c0d141951730848f4de0f8ec444",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "branches.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/compare/",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/contents/",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/contributors",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/deployments",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/downloads",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/events",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/forks",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/git/blobs",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/git/commits",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/git/refs",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/git/tags",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/git/trees",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/hooks",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/issues",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/issues/comments",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/issues/events",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/keys",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/labels",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/labels/bug",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "labels.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/labels/documentation",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "labels.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/labels/duplicate",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "labels.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/labels/enhancement",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "labels.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/labels/good%20first%20issue",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "labels.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/labels/help%20wanted",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "labels.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/labels/invalid",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "labels.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/labels/question",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "labels.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/labels/wontfix",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "labels.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/languages",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/merges",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/milestones",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/notifications",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/pulls",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/releases",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/stargazers",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/statuses/",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/subscribers",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/subscription",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/tags",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/Immortalqx/socket-forward/teams",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/users/Immortalqx",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "contributors.json",
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/users/Immortalqx/events",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "contributors.json",
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/users/Immortalqx/followers",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "contributors.json",
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/users/Immortalqx/following",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "contributors.json",
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/users/Immortalqx/gists",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "contributors.json",
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/users/Immortalqx/orgs",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "contributors.json",
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/users/Immortalqx/received_events",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "contributors.json",
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/users/Immortalqx/repos",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "contributors.json",
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/users/Immortalqx/starred",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "contributors.json",
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://api.github.com/users/Immortalqx/subscriptions",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "contributors.json",
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://avatars.githubusercontent.com/u/68494143?v=4",
+      "classification": "external-url",
+      "downloadable": false,
+      "sources": [
+        "contributors.json",
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://github.com/Immortalqx",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "contributors.json",
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://github.com/Immortalqx/socket-forward",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://github.com/Immortalqx/socket-forward.git",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "repository.json"
+      ]
+    },
+    {
+      "url": "https://github.com/Immortalqx/socket-forward.wiki.git/",
+      "classification": "github-reference",
+      "downloadable": false,
+      "sources": [
+        "wiki/clone.log",
+        "wiki/error.log"
+      ]
+    }
+  ]
+}

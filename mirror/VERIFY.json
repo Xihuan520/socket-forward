@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-31T20:10:03.464296+00:00",
+  "git": {
+    "local_count": 1,
+    "remote_count": 1,
+    "mismatches": [],
+    "missing_remote": [],
+    "extra_remote": [],
+    "ancestor_commits": []
+  },
+  "checksums": {
+    "ok": 4,
+    "failed": [],
+    "missing": []
+  },
+  "release_assets": {
+    "local_count": 5,
+    "remote_count": 5,
+    "size_mismatches": [],
+    "missing_remote": []
+  },
+  "bundle_verify": {
+    "ok": true,
+    "output": "The bundle contains this ref:\ndbaff8b7ba951c0d141951730848f4de0f8ec444 refs/heads/main\nThe bundle records a complete history.\n/home/user/socket-forward-mirror-20270101/archive/20270101-040913/socket-forward-all-refs-20270101-040913.bundle is okay"
+  },
+  "ok": true
+}
