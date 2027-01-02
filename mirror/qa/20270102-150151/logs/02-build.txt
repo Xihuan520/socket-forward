@@ -1,0 +1,64 @@
+===== configure+build server =====
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/user/socket-forward-mirror-20270101/qa-20270102-150151/build-server
+CMAKE_SERVER_RC=0
+[ 50%] Building CXX object CMakeFiles/server.dir/TcpSocket.cpp.o
+[ 50%] Building CXX object CMakeFiles/server.dir/main.cpp.o
+[ 75%] Building CXX object CMakeFiles/server.dir/TcpServer.cpp.o
+/home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/server/TcpServer.cpp: In member function ‘int TcpServer::setListen(short unsigned int)’:
+/home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/server/TcpServer.cpp:24:9: error: ‘inet_pton’ was not declared in this scope
+   24 |     if (inet_pton(AF_INET, bind_ip, &saddr.sin_addr) != 1) {
+      |         ^~~~~~~~~
+gmake[2]: *** [CMakeFiles/server.dir/build.make:104: CMakeFiles/server.dir/TcpServer.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:83: CMakeFiles/server.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2
+BUILD_SERVER_RC=2
+===== configure+build client-demo-1 =====
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/user/socket-forward-mirror-20270101/qa-20270102-150151/build-client
+CMAKE_CLIENT_RC=0
+[ 66%] Building CXX object CMakeFiles/client.dir/TcpSocket.cpp.o
+[ 66%] Building CXX object CMakeFiles/client.dir/main.cpp.o
+[100%] Linking CXX executable client
+[100%] Built target client
+BUILD_CLIENT_RC=0
+===== binaries =====
+/home/user/socket-forward-mirror-20270101/qa-20270102-150151/build-server/server: cannot open `/home/user/socket-forward-mirror-20270101/qa-20270102-150151/build-server/server' (No such file or directory)
+/home/user/socket-forward-mirror-20270101/qa-20270102-150151/build-client/client: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=2b590c869afed09cd3664feb559966152062b396, for GNU/Linux 3.2.0, with debug_info, not stripped
+ldd: /home/user/socket-forward-mirror-20270101/qa-20270102-150151/build-server/server: No such file or directory

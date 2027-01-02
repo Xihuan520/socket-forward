@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/user/socket-forward-mirror-20270101/qa-20270102-150151/run_raw_protocol.py", line 28, in <module>
+    a.sendall(str(1).encode()); time.sleep(.1); a.sendall(tok)
+                                                ^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe

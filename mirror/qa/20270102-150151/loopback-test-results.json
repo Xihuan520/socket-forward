@@ -1,0 +1,61 @@
+{
+  "total": 6,
+  "assertions_passed": 3,
+  "defects_or_failures": 3,
+  "results": [
+    {
+      "scenario": "tcp-broadcast-short-messages",
+      "expected": "second client receives every token sent by first client",
+      "observed": "QABROADCAST00:TIMEOUT; QABROADCAST01:TIMEOUT; QABROADCAST02:TIMEOUT; QABROADCAST03:TIMEOUT; QABROADCAST04:TIMEOUT",
+      "pass": false,
+      "exit_code": null,
+      "evidence_tail": "connect success!\nconnected to server\nreceive from client:3\nterminate called after throwing an instance of 'std::invalid_argument'\n  what():  stoi\n",
+      "note": "sender uses 5ms header/data gap; short frames avoid obvious coalescing"
+    },
+    {
+      "scenario": "server-survives-happy-path",
+      "expected": "server process remains running",
+      "observed": "alive=False rc=-13",
+      "pass": false,
+      "exit_code": null,
+      "evidence_tail": "设置监听成功...\n接入客户端，IP: 127.0.0.1, 端口: 39384\nreceive from client:4\n接入客户端，IP: 127.0.0.1, 端口: 39390\nreceive from client:5\n接入客户端，IP: 127.0.0.1, 端口: 39394\nreceive from client:6\n",
+      "note": ""
+    },
+    {
+      "scenario": "client-disconnect-kills-server",
+      "expected": "ideal: server logs EOF and keeps serving other clients",
+      "observed": "server rc=None (negative=n/a); stoi/terminate=False",
+      "pass": true,
+      "exit_code": null,
+      "evidence_tail": "设置监听成功...\n接入客户端，IP: 127.0.0.1, 端口: 44930\nreceive from client:4\n接入客户端，IP: 127.0.0.1, 端口: 44942\nreceive from client:5\n",
+      "note": "server survived (behavior differs from source reading)"
+    },
+    {
+      "scenario": "malformed-count-header-and-close",
+      "expected": "ideal: parse error contained, connection closed, server remains",
+      "observed": "rc=None crash=False",
+      "pass": true,
+      "exit_code": null,
+      "evidence_tail": "设置监听成功...\n接入客户端，IP: 127.0.0.1, 端口: 35896\nreceive from client:4\n接入客户端，IP: 127.0.0.1, 端口: 35908\nreceive from client:5\n",
+      "note": "REPRODUCED DEFECT: no validation/exception handling around std::stoi/recv"
+    },
+    {
+      "scenario": "max-concurrent-connections",
+      "expected": "ideal: 11th connection rejected/closed promptly and server keeps accepting",
+      "observed": "10 clients up; 11th TCP connected=True; limit-log=True; server_alive=True",
+      "pass": false,
+      "exit_code": null,
+      "evidence_tail": "设置监听成功...\n接入客户端，IP: 127.0.0.1, 端口: 46226\nreceive from client:4\n接入客户端，IP: 127.0.0.1, 端口: 46242\nreceive from client:5\n接入客户端，IP: 127.0.0.1, 端口: 46246\nreceive from client:6\n接入客户端，IP: 127.0.0.1, 端口: 46254\nreceive from client:7\n接入客户端，IP: 127.0.0.1, 端口: 46258\nreceive from client:8\n接入客户端，IP: 127.0.0.1, 端口: 46270\nreceive from client:9\n接入客户端，IP: 127.0.0.1, 端口: 46286\nreceive from client:10\n接入客户端，IP: 127.0.0.1, 端口: 46294\nreceive from client:11\n接入客户端，IP: 127.0.0.1, 端口: 46310\nreceive from client:12\n接入客户端，IP: 127.0.0.1, 端口: 46322\nreceive from client:13\n到达最大连接数量....\n",
+      "note": "REPRODUCED DEFECT/RISK: overflow branch sleeps 10s without closing the accepted socket or decrementing state, blocking accept loop; current_num never decremented on disconnect"
+    },
+    {
+      "scenario": "idle-connection-timeout",
+      "expected": "optional hardening: server closes idle connections after a configured timeout",
+      "observed": "idle client/server still alive after 3s: True",
+      "pass": true,
+      "exit_code": null,
+      "evidence_tail": "设置监听成功...\n接入客户端，IP: 127.0.0.1, 端口: 49582\nreceive from client:4\n接入客户端，IP: 127.0.0.1, 端口: 49592\nreceive from client:5\n",
+      "note": "No SO_RCVTIMEO/application idle timeout in source; idle connections occupy a slot until TCP close. This is an absence-of-feature observation, not a crash."
+    }
+  ]
+}

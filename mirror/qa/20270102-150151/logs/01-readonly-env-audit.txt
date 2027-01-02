@@ -1,0 +1,76 @@
+===== date/os =====
+Sat Jan  2 07:01:51 AM UTC 2027
+Linux vefaas-6amxroga-1o0wrffyen-dcs9vpo3opo4gibg8ddg-sandbox 6.6.95.bck.4-rc6-amd64 #rc6 SMP Debian 6.6.95.bck.4-rc6 Thu Nov 19 15:10:04 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+===== cpu/mem/disk =====
+2
+               total        used        free      shared  buff/cache   available
+Mem:           3.9Gi       551Mi       3.3Gi        18Mi        85Mi       3.3Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         9.8G   59M  9.7G   1% /
+overlay         9.8G   59M  9.7G   1% /
+overlay         9.8G   59M  9.7G   1% /
+===== toolchains =====
+go         /opt/go/bin/go
+gcc        /usr/bin/gcc
+g++        /usr/bin/g++
+make       /usr/bin/make
+git        /usr/bin/git
+docker     MISSING
+podman     MISSING
+nerdctl    MISSING
+ip         /usr/sbin/ip
+unshare    /usr/bin/unshare
+ss         /usr/bin/ss
+curl       /usr/bin/curl
+wget       /usr/bin/wget
+python3    /opt/python3.12/bin/python3
+===== go version/env =====
+go version go1.23.0 linux/amd64
+/home/user/gopath
+/home/user/gopath/pkg/mod
+
+https://goproxy.cn,direct
+1
+===== container/ns capability =====
+/bin/bash: line 10: docker: command not found
+/bin/bash: line 10: podman: command not found
+unshare -n test:
+unshare: unshare failed: Operation not permitted
+unshare-net DENIED
+CAP_NET_ADMIN:
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+Current: =
+Bounding set =cap_chown,cap_dac_override,cap_dac_read_search,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_linux_immutable,cap_net_bind_service,cap_net_broadcast,cap_net_admin,cap_net_raw,cap_ipc_lock,cap_ipc_owner,cap_sys_module,cap_sys_rawio,cap_sys_chroot,cap_sys_ptrace,cap_sys_pacct,cap_sys_admin,cap_sys_boot,cap_sys_nice,cap_sys_resource,cap_sys_time,cap_sys_tty_config,cap_mknod,cap_lease,cap_audit_write,cap_audit_control,cap_setfcap,cap_mac_override,cap_mac_admin,cap_syslog,cap_wake_alarm,cap_block_suspend,cap_audit_read,cap_perfmon,cap_bpf,cap_checkpoint_restore
+Ambient set =
+Current IAB: 
+===== network interfaces/listening =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             169.254.112.47/20 fe80::78eb:ddff:fe7b:9eec/64 
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                 
+udp   UNCONN 0      0          127.0.0.1:53         0.0.0.0:*                                           
+udp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*                                           
+udp   UNCONN 0      0              [::1]:323           [::]:*                                           
+tcp   LISTEN 0      4096       127.0.0.1:10000      0.0.0.0:*    users:(("mcp_vm_server",pid=52,fd=3))  
+tcp   LISTEN 0      5          127.0.0.1:5900       0.0.0.0:*    users:(("Xvnc",pid=356,fd=9))          
+tcp   LISTEN 0      4096       127.0.0.1:62987      0.0.0.0:*                                           
+tcp   LISTEN 0      10         127.0.0.1:9222       0.0.0.0:*    users:(("chrome",pid=387,fd=76))       
+tcp   LISTEN 0      32         127.0.0.1:53         0.0.0.0:*                                           
+tcp   LISTEN 0      4096       127.0.0.1:10080      0.0.0.0:*                                           
+tcp   LISTEN 0      4096       127.0.0.2:443        0.0.0.0:*                                           
+tcp   LISTEN 0      2048       127.0.0.1:8091       0.0.0.0:*    users:(("python-server",pid=665,fd=13))
+tcp   LISTEN 0      511        127.0.0.1:8081       0.0.0.0:*                                           
+tcp   LISTEN 0      511        127.0.0.1:8079       0.0.0.0:*                                           
+tcp   LISTEN 0      4096       127.0.0.2:80         0.0.0.0:*                                           
+===== gh =====
+gh version 2.4.0+dfsg1 (2022-03-23 Ubuntu 2.4.0+dfsg1-2)
+Xihuan520

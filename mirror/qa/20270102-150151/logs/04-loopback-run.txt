@@ -1,0 +1,8 @@
+[FAIL/DEFECT] tcp-broadcast-short-messages: QABROADCAST00:TIMEOUT; QABROADCAST01:TIMEOUT; QABROADCAST02:TIMEOUT; QABROADCAST03:TIMEOUT; QABROADCAST04:TIMEOUT sender uses 5ms header/data gap; short frames avoid obvious coalescing
+[FAIL/DEFECT] server-survives-happy-path: alive=False rc=-13 
+[PASS] client-disconnect-kills-server: server rc=None (negative=n/a); stoi/terminate=False server survived (behavior differs from source reading)
+[PASS] malformed-count-header-and-close: rc=None crash=False REPRODUCED DEFECT: no validation/exception handling around std::stoi/recv
+[FAIL/DEFECT] max-concurrent-connections: 10 clients up; 11th TCP connected=True; limit-log=True; server_alive=True REPRODUCED DEFECT/RISK: overflow branch sleeps 10s without closing the accepted socket or decrementing state, blocking accept loop; current_num never decremented on disconnect
+[PASS] idle-connection-timeout: idle client/server still alive after 3s: True No SO_RCVTIMEO/application idle timeout in source; idle connections occupy a slot until TCP close. This is an absence-of-feature observation, not a crash.
+
+SUMMARY 3/6 passed; JSON=/home/user/socket-forward-mirror-20270101/qa-20270102-150151/loopback-test-results.json

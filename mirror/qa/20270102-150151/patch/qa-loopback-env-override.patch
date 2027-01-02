@@ -1,0 +1,157 @@
+--- /home/user/socket-forward-mirror-20270101/work-20270101-040913/server/CMakeLists.txt	2027-01-01 04:09:37.459495000 +0800
++++ /home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/server/CMakeLists.txt	2027-01-02 15:04:00.133017000 +0800
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.23)
++cmake_minimum_required(VERSION 3.16)
+ project(server)
+ 
+ set(CMAKE_CXX_STANDARD 14)
+--- /home/user/socket-forward-mirror-20270101/work-20270101-040913/server/TcpServer.cpp	2027-01-01 04:09:37.470143000 +0800
++++ /home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/server/TcpServer.cpp	2027-01-02 15:04:00.179339000 +0800
+@@ -1,5 +1,6 @@
+ #include <armadillo>
+ #include <netinet/in.h>
++#include <cstdlib>
+ 
+ #include "TcpServer.h"
+ 
+@@ -18,7 +19,12 @@
+     struct sockaddr_in saddr{};
+     saddr.sin_family = AF_INET;
+     saddr.sin_port = htons(port);
+-    saddr.sin_addr.s_addr = INADDR_ANY;  // 0 = 0.0.0.0
++    const char *bind_ip = getenv("SF_BIND_IP");
++    if (bind_ip == nullptr || bind_ip[0] == '\0') bind_ip = "0.0.0.0";  // upstream default
++    if (inet_pton(AF_INET, bind_ip, &saddr.sin_addr) != 1) {
++        perror("invalid SF_BIND_IP");
++        return -1;
++    }
+     int ret = bind(m_fd, (struct sockaddr *) &saddr, sizeof(saddr));
+     if (ret == -1)
+     {
+--- /home/user/socket-forward-mirror-20270101/work-20270101-040913/server/main.cpp	2027-01-01 04:09:37.523561000 +0800
++++ /home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/server/main.cpp	2027-01-02 15:04:00.194150000 +0800
+@@ -62,8 +62,11 @@
+     auto thread_pool = new ThreadPool(MAXNUM);
+     // 1. 创建监听的套接字
+     TcpServer server;
+-    // 2. 绑定本地的IP port并设置监听
+-    server.setListen(10000);
++    // 2. 绑定本地的IP port并设置监听（QA: SF_BIND_IP/SF_PORT 可覆盖，默认与上游一致）
++    unsigned short listen_port = 10000;
++    const char *env_port = getenv("SF_PORT");
++    if (env_port != nullptr && env_port[0] != '\0') listen_port = (unsigned short)atoi(env_port);
++    if (server.setListen(listen_port) != 0) return 1;
+     // 3. 阻塞并等待客户端的连接
+     while (true)
+     {
+--- /home/user/socket-forward-mirror-20270101/work-20270101-040913/client-demo-1/CMakeLists.txt	2027-01-01 04:09:37.357806000 +0800
++++ /home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/client-demo-1/CMakeLists.txt	2027-01-02 15:04:00.118051000 +0800
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.23)
++cmake_minimum_required(VERSION 3.16)
+ project(client)
+ 
+ set(CMAKE_CXX_STANDARD 11)
+--- /home/user/socket-forward-mirror-20270101/work-20270101-040913/client-demo-1/main.cpp	2027-01-01 04:09:37.389777000 +0800
++++ /home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/client-demo-1/main.cpp	2027-01-02 15:04:00.207708000 +0800
+@@ -1,5 +1,6 @@
+ #include <iostream>
+ #include <armadillo>
++#include <cstdlib>
+ 
+ #include "TcpSocket.h"
+ 
+@@ -36,7 +37,12 @@
+     SocketForward::TcpSocket tcp;
+ 
+     // 2. 连接服务器IP port
+-    int ret = tcp.connect_host("127.0.0.1", 10000);
++    const char *connect_ip = getenv("SF_HOST");
++    if (connect_ip == nullptr || connect_ip[0] == '\0') connect_ip = "127.0.0.1";
++    unsigned short connect_port = 10000;
++    const char *env_cport = getenv("SF_PORT");
++    if (env_cport != nullptr && env_cport[0] != '\0') connect_port = (unsigned short)atoi(env_cport);
++    int ret = tcp.connect_host(connect_ip, connect_port);
+     if (ret < 0)
+     {
+         std::cout << "connected error" << std::endl;
+--- /home/user/socket-forward-mirror-20270101/work-20270101-040913/server/CMakeLists.txt	2027-01-01 04:09:37.459495000 +0800
++++ /home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/server/CMakeLists.txt	2027-01-02 15:04:00.133017000 +0800
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.23)
++cmake_minimum_required(VERSION 3.16)
+ project(server)
+ 
+ set(CMAKE_CXX_STANDARD 14)
+--- /home/user/socket-forward-mirror-20270101/work-20270101-040913/server/TcpServer.cpp	2027-01-01 04:09:37.470143000 +0800
++++ /home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/server/TcpServer.cpp	2027-01-02 15:04:26.171096000 +0800
+@@ -1,5 +1,7 @@
+ #include <armadillo>
+ #include <netinet/in.h>
++#include <arpa/inet.h>
++#include <cstdlib>
+ 
+ #include "TcpServer.h"
+ 
+@@ -18,7 +20,12 @@
+     struct sockaddr_in saddr{};
+     saddr.sin_family = AF_INET;
+     saddr.sin_port = htons(port);
+-    saddr.sin_addr.s_addr = INADDR_ANY;  // 0 = 0.0.0.0
++    const char *bind_ip = getenv("SF_BIND_IP");
++    if (bind_ip == nullptr || bind_ip[0] == '\0') bind_ip = "0.0.0.0";  // upstream default
++    if (inet_pton(AF_INET, bind_ip, &saddr.sin_addr) != 1) {
++        perror("invalid SF_BIND_IP");
++        return -1;
++    }
+     int ret = bind(m_fd, (struct sockaddr *) &saddr, sizeof(saddr));
+     if (ret == -1)
+     {
+--- /home/user/socket-forward-mirror-20270101/work-20270101-040913/server/main.cpp	2027-01-01 04:09:37.523561000 +0800
++++ /home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/server/main.cpp	2027-01-02 15:04:00.194150000 +0800
+@@ -62,8 +62,11 @@
+     auto thread_pool = new ThreadPool(MAXNUM);
+     // 1. 创建监听的套接字
+     TcpServer server;
+-    // 2. 绑定本地的IP port并设置监听
+-    server.setListen(10000);
++    // 2. 绑定本地的IP port并设置监听（QA: SF_BIND_IP/SF_PORT 可覆盖，默认与上游一致）
++    unsigned short listen_port = 10000;
++    const char *env_port = getenv("SF_PORT");
++    if (env_port != nullptr && env_port[0] != '\0') listen_port = (unsigned short)atoi(env_port);
++    if (server.setListen(listen_port) != 0) return 1;
+     // 3. 阻塞并等待客户端的连接
+     while (true)
+     {
+--- /home/user/socket-forward-mirror-20270101/work-20270101-040913/client-demo-1/CMakeLists.txt	2027-01-01 04:09:37.357806000 +0800
++++ /home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/client-demo-1/CMakeLists.txt	2027-01-02 15:04:00.118051000 +0800
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.23)
++cmake_minimum_required(VERSION 3.16)
+ project(client)
+ 
+ set(CMAKE_CXX_STANDARD 11)
+--- /home/user/socket-forward-mirror-20270101/work-20270101-040913/client-demo-1/main.cpp	2027-01-01 04:09:37.389777000 +0800
++++ /home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/client-demo-1/main.cpp	2027-01-02 15:04:00.207708000 +0800
+@@ -1,5 +1,6 @@
+ #include <iostream>
+ #include <armadillo>
++#include <cstdlib>
+ 
+ #include "TcpSocket.h"
+ 
+@@ -36,7 +37,12 @@
+     SocketForward::TcpSocket tcp;
+ 
+     // 2. 连接服务器IP port
+-    int ret = tcp.connect_host("127.0.0.1", 10000);
++    const char *connect_ip = getenv("SF_HOST");
++    if (connect_ip == nullptr || connect_ip[0] == '\0') connect_ip = "127.0.0.1";
++    unsigned short connect_port = 10000;
++    const char *env_cport = getenv("SF_PORT");
++    if (env_cport != nullptr && env_cport[0] != '\0') connect_port = (unsigned short)atoi(env_cport);
++    int ret = tcp.connect_host(connect_ip, connect_port);
+     if (ret < 0)
+     {
+         std::cout << "connected error" << std::endl;

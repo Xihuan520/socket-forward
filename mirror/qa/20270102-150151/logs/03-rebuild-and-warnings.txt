@@ -1,0 +1,25 @@
+===== rebuild server (after include fix) =====
+Consolidate compiler generated dependencies of target server
+[ 25%] Building CXX object CMakeFiles/server.dir/TcpServer.cpp.o
+[ 50%] Linking CXX executable server
+[100%] Built target server
+BUILD_SERVER_RC=0
+/home/user/socket-forward-mirror-20270101/qa-20270102-150151/build-server/server: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=4728a254cf810323b1035d10f823e7f83baf5e32, for GNU/Linux 3.2.0, with debug_info, not stripped
+===== warnings (-Wall -Wextra syntax) =====
+--- server/main.cpp
+--- server/TcpServer.cpp
+--- server/TcpSocket.cpp
+/home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/server/TcpSocket.cpp: In member function ‘SocketForward::Data SocketForward::TcpSocket::loop_recv(long unsigned int) const’:
+/home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/server/TcpSocket.cpp:117:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+  117 |         for (int num = 0; num < loop_num; num++)
+      |                           ~~~~^~~~~~~~~~
+--- client-demo-1/main.cpp
+/home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/client-demo-1/main.cpp: In function ‘void recv_string(const SocketForward::TcpSocket&)’:
+/home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/client-demo-1/main.cpp:26:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+   26 |         for (int i = 0; i < data.length; i++)
+      |                         ~~^~~~~~~~~~~~~
+--- client-demo-1/TcpSocket.cpp
+/home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/client-demo-1/TcpSocket.cpp: In member function ‘SocketForward::Data SocketForward::TcpSocket::loop_recv(long unsigned int) const’:
+/home/user/socket-forward-mirror-20270101/qa-20270102-150151/src/client-demo-1/TcpSocket.cpp:117:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+  117 |         for (int num = 0; num < loop_num; num++)
+      |                           ~~~~^~~~~~~~~~

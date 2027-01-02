@@ -1,0 +1,7 @@
+server rc after one frame: None 
+设置监听成功...
+接入客户端，IP: 127.0.0.1, 端口: 38506
+接入客户端，IP: 127.0.0.1, 端口: 38500
+receive from client:receive from client:4
+5
+
